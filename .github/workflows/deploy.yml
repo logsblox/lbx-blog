@@ -42,6 +42,10 @@ jobs:
           grep -q 'aria-label="Theme: Light"' dist/index.html
           grep -q 'viewBox="0 0 24 24"' dist/index.html
           ! grep -q '>L</button>' dist/index.html
+          grep -q 'aria-label="Breadcrumb"' dist/connect-openclaw/index.html
+          grep -q 'aria-current="page">Connect OpenClaw to Logsblox' dist/connect-openclaw/index.html
+          ! grep -q 'All posts' dist/connect-openclaw/index.html
+          ! grep -q 'All posts' dist/hello-logsblox/index.html
       - uses: actions/upload-artifact@v4
         with:
           name: dist

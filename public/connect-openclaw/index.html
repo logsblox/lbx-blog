@@ -71,7 +71,13 @@
       </nav>
     </header>
     <main class="container">
-      <a class="back" href="../">← All posts</a>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../">Blog</a></li>
+          <li class="breadcrumb-sep" aria-hidden="true">&gt;</li>
+          <li><span aria-current="page">Connect OpenClaw to Logsblox</span></li>
+        </ol>
+      </nav>
       <img
         class="post-header"
         src="../assets/openclaw-logsblox-header.jpg"
@@ -82,10 +88,24 @@
       <p class="meta">28 Dec 2026</p>
       <article>
         <p>
-          OpenClaw can send its agent logs to Logsblox. After that, the logs stay
-          in your Logsblox project, and you can search them later from the app.
+          <a href="https://openclaw.ai/">OpenClaw</a> is an AI assistant you run
+          on your own machine or server, for yourself or your team. It replies in
+          chat apps you already use, such as Discord, Slack, Telegram, and
+          WhatsApp. People use it for daily briefings, research and drafts,
+          reminders, and browser tasks.
         </p>
         <p>
+          A program called the Gateway stays on and connects those chats to the
+          assistant. It holds the sessions and routes the messages. While it
+          runs, the Gateway writes a log that can name the agent, the session,
+          and the chat channel. Those lines help you see what happened when a
+          reply fails or a task goes wrong. OpenClaw deletes the log files after
+          24 hours, and the Control UI shows only the latest lines, so a copy
+          kept outside that machine is what lets you look back later.
+        </p>
+        <p>
+          OpenClaw can send its agent logs to Logsblox. After that, the logs stay
+          in your Logsblox project, and you can search them later from the app.
           The supported path is the Logsblox OpenClaw plugin. It wraps OpenClaw’s
           official OpenTelemetry exporter and sends logs to
           <code>https://ingest.logsblox.com/</code>. You do not need to invent a
