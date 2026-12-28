@@ -1,8 +1,8 @@
 # Logsblox blog
 
-Static site for the Logsblox blog. It is meant for Cloudflare Pages project `lbx-blog` and the later public URL [https://blog.logsblox.com](https://blog.logsblox.com).
+Static site for the Logsblox blog. Public URLs are [https://logsblox.com/blog](https://logsblox.com/blog) and posts under `/blog`.
 
-This repository does not use Hashnode.
+This repository is the content source. The marketing Pages project in `logsblox/lbx-saas` copies the built site into its output under `/blog`. Posts stay in this static site. They are not React SPA routes.
 
 ## Local preview
 
@@ -12,7 +12,7 @@ Needs Node.js 22 or newer. There are no package dependencies.
 npm run dev
 ```
 
-Then open [http://127.0.0.1:4173/](http://127.0.0.1:4173/). The home page is `/` and the placeholder post is `/posts/hello-logsblox/`.
+Then open [http://127.0.0.1:4173/blog/](http://127.0.0.1:4173/blog/). The home page is `/blog/` and the placeholder post is `/blog/hello-logsblox/`.
 
 To preview the production build output:
 
@@ -21,21 +21,22 @@ npm run build
 npm run preview
 ```
 
-`npm run build` copies `public/` into `dist/`.
+`npm run build` copies `public/` into `dist/`. Asset links are relative so they keep working when the site is mounted at `/blog`.
 
-## Deploy
+## Publish
 
-GitHub Actions on `main` builds the site and runs Direct Upload:
+GitHub Actions in this repository builds the site. `lbx-saas` copies that build into the marketing Pages output:
 
 ```sh
-npx wrangler pages deploy dist --project-name lbx-blog --branch main --commit-dirty=true
+# in lbx-saas, after the marketing Vite build
+# clone or reuse lbx-blog, then:
+npm run build
+# copy lbx-blog/dist into the marketing dist/blog directory
 ```
 
-The workflow reads these repository secrets:
+Canonical URLs:
 
-- `CLOUDFLARE_API_TOKEN`
-- `CLOUDFLARE_ACCOUNT_ID`
+- Home: `https://logsblox.com/blog`
+- Placeholder post: `https://logsblox.com/blog/hello-logsblox`
 
-If those secrets are missing, the workflow stays in place and deploy cannot run yet. Do not put secret values in this repository.
-
-The Pages project must already exist, or the first successful Wrangler deploy must be allowed to create `lbx-blog`. Custom domain `blog.logsblox.com` and DNS are separate steps. DNS belongs in `logsblox/lbx-infra` as a DNS-only CNAME `blog` → `lbx-blog.pages.dev` with the Cloudflare proxy off. Do not apply that DNS change from this repository.
+Do not put Cloudflare secret values in this repository. Marketing deploys use the existing `lbx-saas` Pages workflow.
