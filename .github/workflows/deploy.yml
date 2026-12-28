@@ -38,6 +38,10 @@ jobs:
           grep -q 'href="styles.css"' dist/index.html
           grep -q 'href="../styles.css"' dist/connect-openclaw/index.html
           grep -q 'src="../assets/openclaw-logsblox-header.jpg"' dist/connect-openclaw/index.html
+          grep -q 'src="assets/openclaw-logsblox-header.jpg"' dist/index.html
+          grep -q 'aria-label="Theme: Light"' dist/index.html
+          grep -q 'viewBox="0 0 24 24"' dist/index.html
+          ! grep -q '>L</button>' dist/index.html
       - uses: actions/upload-artifact@v4
         with:
           name: dist

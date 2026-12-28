@@ -166,15 +166,32 @@ a { color: inherit; }
 }
 
 .theme-toggle button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 1.75rem;
   height: 1.75rem;
   border-radius: 999px;
   color: hsl(var(--muted-foreground));
 }
 
+.theme-toggle button:hover {
+  color: hsl(var(--foreground));
+  background: hsl(var(--background) / 0.4);
+}
+
 .theme-toggle button[aria-checked="true"] {
   background: hsl(var(--background));
   color: hsl(var(--foreground));
+}
+
+.theme-toggle svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.theme-toggle button[aria-checked="true"] svg {
+  transform: scale(1.1);
 }
 
 .icon-btn {
@@ -192,8 +209,34 @@ a { color: inherit; }
 
 body.nav-open .mobile-nav { display: flex; }
 
-main {
-  padding: 3.5rem 0 4rem;
+/* .container sets padding: 0 …, and that class beats a bare main rule.
+   Without this selector the header sits on the eyebrow and the last card
+   sits on the footer divider. Marketing pages use pt-16 under the header
+   and a large gap before the footer. */
+main.container {
+  padding-top: 2.5rem;
+  padding-bottom: 2.5rem;
+}
+
+@media (min-width: 640px) {
+  main.container {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  main.container {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  main.container {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
 }
 
 .eyebrow {
@@ -235,6 +278,28 @@ h1 {
 .card h2 {
   margin: 0.25rem 0 0.5rem;
   font-size: 1.25rem;
+}
+
+.card-with-thumb {
+  display: grid;
+  gap: 1rem;
+}
+
+.card-thumb {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2048 / 1365;
+  object-fit: cover;
+  border-radius: 0.75rem;
+}
+
+@media (min-width: 768px) {
+  .card-with-thumb {
+    grid-template-columns: 14rem minmax(0, 1fr);
+    align-items: center;
+    gap: 1.25rem;
+  }
 }
 
 .card p, article p { margin: 0 0 1rem; }

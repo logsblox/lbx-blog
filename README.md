@@ -23,6 +23,33 @@ npm run preview
 
 `npm run build` copies `public/` into `dist/`. Asset links are relative so they keep working when the site is mounted at `/blog`.
 
+## Post thumbnails
+
+Each post on the home page shows a thumbnail from that post's header image.
+
+1. Put the header image in `public/assets/`, for example `public/assets/my-post-header.jpg`.
+2. On the post page, use that file as the header image with a relative path such as `../assets/my-post-header.jpg`.
+3. On `public/index.html`, add the same file to the post card:
+
+```html
+<a class="card card-with-thumb" href="my-post/">
+  <img
+    class="card-thumb"
+    src="assets/my-post-header.jpg"
+    alt="Short description of the image"
+    width="2048"
+    height="1365"
+  />
+  <div>
+    <p class="meta">1 Jan 2027 · Guide</p>
+    <h2>Post title</h2>
+    <p>One-line summary.</p>
+  </div>
+</a>
+```
+
+Set `width` and `height` to the image's real pixel size so the list does not shift while the image loads. The home page crops the thumbnail with `object-fit: cover` and keeps the image's aspect ratio. On a narrow screen the thumbnail stacks above the title. On a wider screen it sits beside the text.
+
 ## Publish
 
 GitHub Actions in this repository builds the site. `lbx-saas` copies that build into the marketing Pages output:
