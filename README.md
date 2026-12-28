@@ -52,11 +52,17 @@ Set `width` and `height` to the image's real pixel size so the list does not shi
 
 ## Publish
 
-A push to `main` builds the site. After that build passes, the post goes live within about an hour, when **Deploy blog** in `logsblox/lbx-saas` next checks `lbx-blog` `main`. A manual run of **Deploy blog** on `lbx-saas` `main` publishes at once. That deploy checks out `lbx-saas` `main`, copies the blog commit whose build passed, and publishes the marketing Cloudflare Pages site. It does not deploy docs, database migrations, or Supabase functions.
+A push to `main` builds the site. After merging a post, wait for that build to pass, then run the `lbx-saas` **Deploy blog** workflow. The post is not live until that run finishes.
+
+```sh
+gh workflow run deploy-blog.yml --repo logsblox/lbx-saas --ref main
+```
+
+That deploy checks out `lbx-saas` `main`, copies the blog commit whose build passed, and publishes the marketing Cloudflare Pages site. It does not deploy docs, database migrations, or Supabase functions.
 
 Pull requests do not publish. Forks cannot start the deploy. This repository stores no token for `lbx-saas`.
 
-If the `main` build fails, **Deploy blog** does not publish that commit. A scheduled check warns and skips. A manual run fails and says that the marketing site was not deployed.
+If the `main` build is missing, still running, or did not pass, **Deploy blog** fails and does not publish that commit.
 
 `lbx-saas` copies this repository during its own `main` deploy as well:
 
