@@ -1,4 +1,4 @@
-name: Deploy blog
+name: Build blog
 
 on:
   push:
@@ -28,38 +28,28 @@ jobs:
         run: |
           set -euo pipefail
           test -f dist/index.html
-          test -f dist/posts/hello-logsblox/index.html
+          test -f dist/connect-openclaw/index.html
+          test -f dist/assets/openclaw-logsblox-header.jpg
           test -f dist/styles.css
+          test -f dist/theme.js
+          grep -q 'https://logsblox.com/blog' dist/index.html
+          grep -q '<h1>Blog</h1>' dist/index.html
+          grep -q 'href="connect-openclaw/"' dist/index.html
+          grep -q 'href="styles.css"' dist/index.html
+          grep -q 'href="../styles.css"' dist/connect-openclaw/index.html
+          grep -q 'src="../assets/openclaw-logsblox-header.jpg"' dist/connect-openclaw/index.html
+          grep -q 'src="assets/openclaw-logsblox-header.jpg"' dist/index.html
+          grep -q 'aria-label="Theme: Light"' dist/index.html
+          grep -q 'viewBox="0 0 24 24"' dist/index.html
+          ! grep -q '>L</button>' dist/index.html
+          grep -q 'aria-label="Breadcrumb"' dist/connect-openclaw/index.html
+          grep -q 'aria-current="page">Connect OpenClaw to Logsblox' dist/connect-openclaw/index.html
+          ! grep -q 'All posts' dist/connect-openclaw/index.html
+          test ! -e dist/hello-logsblox
+          ! grep -R -q 'hello-logsblox' dist
       - uses: actions/upload-artifact@v4
         with:
           name: dist
           path: dist
           include-hidden-files: true
           retention-days: 3
-
-  deploy:
-    name: Cloudflare Pages
-    needs: build
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: dist
-          path: dist
-      - name: Check Cloudflare credentials
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: |
-          set -euo pipefail
-          if [ -z "${CLOUDFLARE_API_TOKEN}" ] || [ -z "${CLOUDFLARE_ACCOUNT_ID}" ]; then
-            echo "Deploy cannot run yet. Add repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID."
-            exit 1
-          fi
-      - uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          wranglerVersion: "4.45.0"
-          command: pages deploy dist --project-name lbx-blog --branch main --commit-dirty=true

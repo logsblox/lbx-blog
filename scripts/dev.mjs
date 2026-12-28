@@ -9,20 +9,29 @@ const useDist = process.argv.includes("--dist");
 const publicDir = resolve(root, useDist ? "dist" : "public");
 const port = Number(process.env.PORT || 4173);
 const host = process.env.HOST || "0.0.0.0";
+const base = "/blog";
 
 const types = {
   ".css": "text/css; charset=utf-8",
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
   ".svg": "image/svg+xml",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
   ".txt": "text/plain; charset=utf-8",
   ".json": "application/json; charset=utf-8",
   ".ico": "image/x-icon",
 };
 
+function stripBase(urlPath) {
+  const decoded = decodeURIComponent((urlPath || "/").split("?")[0]);
+  if (decoded === base) return "/";
+  if (decoded.startsWith(`${base}/`)) return decoded.slice(base.length) || "/";
+  return null;
+}
+
 function safePath(urlPath) {
-  const decoded = decodeURIComponent(urlPath.split("?")[0]);
-  const relative = normalize(decoded).replace(/^(\.\.(\/|\\|$))+/, "");
+  const relative = normalize(urlPath).replace(/^(\.\.(\/|\\|$))+/, "");
   const resolved = resolve(publicDir, `.${relative.startsWith("/") ? relative : `/${relative}`}`);
   if (resolved !== publicDir && !resolved.startsWith(publicDir + sep)) {
     return null;
@@ -53,7 +62,21 @@ if (!existsSync(publicDir)) {
 }
 
 const server = createServer((req, res) => {
-  const file = resolveFile(req.url || "/");
+  const raw = req.url || "/";
+  if (raw === "/" || raw.startsWith("/?")) {
+    res.writeHead(302, { location: `${base}/` });
+    res.end();
+    return;
+  }
+
+  const stripped = stripBase(raw);
+  if (stripped === null) {
+    res.writeHead(404, { "content-type": "text/plain; charset=utf-8" });
+    res.end("Not found");
+    return;
+  }
+
+  const file = resolveFile(stripped);
   if (!file) {
     const notFound = join(publicDir, "404.html");
     res.writeHead(404, { "content-type": "text/html; charset=utf-8" });
@@ -70,5 +93,5 @@ const server = createServer((req, res) => {
 });
 
 server.listen(port, host, () => {
-  console.log(`Logsblox blog preview: http://127.0.0.1:${port}/`);
+  console.log(`Logsblox blog preview: http://127.0.0.1:${port}${base}/`);
 });

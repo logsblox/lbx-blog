@@ -1,50 +1,129 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Logsblox Blog</title>
+    <title>Blog · Logsblox</title>
     <meta
       name="description"
-      content="Notes from Logsblox on immutable application logs, OpenTelemetry, and keeping evidence after an incident."
+      content="Posts from Logsblox team about decentralized observability and inmutable data."
     />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="/styles.css" />
+    <link rel="canonical" href="https://logsblox.com/blog" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="theme.js"></script>
   </head>
   <body>
     <header class="site-header">
-      <div class="site-header-inner">
-        <a class="brand" href="/">
-          <img src="/favicon.svg" alt="" />
-          Logsblox Blog
+      <div class="container header-inner">
+        <a class="brand" href="https://logsblox.com/">
+          <img src="logsblox-mark.svg" alt="Logsblox logo" />
+          Logsblox
         </a>
-        <nav class="nav" aria-label="Primary">
-          <a href="/" aria-current="page">Home</a>
-          <a href="https://docs.logsblox.com">Docs</a>
-          <a href="https://logsblox.com">Logsblox</a>
+        <nav class="nav-desktop" aria-label="Primary">
+          <a class="nav-link" href="https://logsblox.com/#features">Why Logsblox</a>
+          <a class="nav-link" href="https://logsblox.com/pricing">Pricing</a>
+          <a class="nav-link" href="https://logsblox.com/about">About</a>
+          <a class="nav-link" href="https://docs.logsblox.com">Docs</a>
+          <a class="nav-link" href="./" aria-current="page">Blog</a>
         </nav>
+        <div class="header-actions">
+          <div class="theme-toggle" role="radiogroup" aria-label="Theme">
+            <button type="button" role="radio" data-theme-option="light" aria-label="Theme: Light">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            </button>
+            <button type="button" role="radio" data-theme-option="dark" aria-label="Theme: Dark">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            </button>
+            <button type="button" role="radio" data-theme-option="system" aria-label="Theme: System">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+            </button>
+          </div>
+          <a class="btn btn-secondary" href="https://app.logsblox.com/auth?mode=signin">Sign in</a>
+          <a class="btn btn-primary" href="https://app.logsblox.com/auth?mode=signup">Get Started</a>
+        </div>
+        <div class="header-mobile">
+          <div class="theme-toggle" role="radiogroup" aria-label="Theme">
+            <button type="button" role="radio" data-theme-option="light" aria-label="Theme: Light">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            </button>
+            <button type="button" role="radio" data-theme-option="dark" aria-label="Theme: Dark">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            </button>
+            <button type="button" role="radio" data-theme-option="system" aria-label="Theme: System">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+            </button>
+          </div>
+          <button class="icon-btn" type="button" data-menu-toggle aria-expanded="false" aria-label="Toggle menu">Menu</button>
+        </div>
       </div>
+      <nav class="mobile-nav" aria-label="Mobile">
+        <a class="nav-link" href="https://logsblox.com/#features">Why Logsblox</a>
+        <a class="nav-link" href="https://logsblox.com/pricing">Pricing</a>
+        <a class="nav-link" href="https://logsblox.com/about">About</a>
+        <a class="nav-link" href="https://docs.logsblox.com">Docs</a>
+        <a class="nav-link" href="./" aria-current="page">Blog</a>
+        <a class="btn btn-secondary" href="https://app.logsblox.com/auth?mode=signin">Sign in</a>
+        <a class="btn btn-primary" href="https://app.logsblox.com/auth?mode=signup">Get Started</a>
+      </nav>
     </header>
-    <main>
+    <main class="container">
       <p class="eyebrow">Logsblox</p>
-      <h1>Notes on immutable logs</h1>
+      <h1>Blog</h1>
       <p class="lede">
-        Short posts from the Logsblox team about storing application logs that stay
-        intact after they are written.
+        Posts from Logsblox team about decentralized observability and inmutable data.
       </p>
-      <a class="card" href="/posts/hello-logsblox/">
-        <p class="post-meta">28 Dec 2026 · Placeholder</p>
-        <h2>Hello from the Logsblox blog</h2>
-        <p>
-          This first post is a stand-in while the blog is being set up. Later notes
-          will cover ingest, search, and keeping evidence after a failure.
-        </p>
+      <a class="card card-with-thumb" href="connect-openclaw/">
+        <img
+          class="card-thumb"
+          src="assets/openclaw-logsblox-header.jpg"
+          alt="OpenClaw and Logsblox"
+          width="2048"
+          height="1365"
+        />
+        <div>
+          <p class="meta">28 Dec 2026 · Guide</p>
+          <h2>Connect OpenClaw to Logsblox</h2>
+          <p>
+            Export OpenClaw agent logs to Logsblox with the Logsblox OpenClaw plugin.
+          </p>
+        </div>
       </a>
     </main>
     <footer class="site-footer">
-      <div class="site-footer-inner">
-        <span>© 2026 Logsblox Inc.</span>
-        <a href="https://logsblox.com">logsblox.com</a>
+      <div class="container footer-grid">
+        <div>
+          <h3>Company</h3>
+          <a href="https://logsblox.com/about">About Us</a>
+          <a href="https://logsblox.com/terms">Terms</a>
+          <a href="https://logsblox.com/privacy">Privacy</a>
+        </div>
+        <div>
+          <h3>Compare</h3>
+          <a href="https://logsblox.com/vs/clickhouse">vs ClickHouse</a>
+          <a href="https://logsblox.com/vs/openobserve">vs OpenObserve</a>
+          <a href="https://logsblox.com/vs/datadog">vs Datadog</a>
+          <a href="https://logsblox.com/vs/grafana">vs Grafana</a>
+          <a href="https://logsblox.com/vs/elastic">vs Elastic</a>
+          <a href="https://logsblox.com/vs/better-stack">vs Better Stack</a>
+        </div>
+        <div>
+          <h3>Channels</h3>
+          <a href="https://www.linkedin.com/company/logsblox" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://x.com/logsblox" target="_blank" rel="noopener noreferrer">X</a>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <a href="mailto:contact@logsblox.com">Contact Us</a>
+          <a href="https://logsblox.com/">Support</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <img src="logsblox-mark.svg" alt="" />
+        <p>© 2026 Logsblox Inc.<br />All rights reserved.</p>
       </div>
     </footer>
   </body>

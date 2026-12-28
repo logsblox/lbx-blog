@@ -1,35 +1,60 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Page not found · Logsblox Blog</title>
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="/styles.css" />
+    <link rel="canonical" href="https://logsblox.com/blog" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="theme.js"></script>
   </head>
   <body>
     <header class="site-header">
-      <div class="site-header-inner">
-        <a class="brand" href="/">
-          <img src="/favicon.svg" alt="" />
-          Logsblox Blog
+      <div class="container header-inner">
+        <a class="brand" href="https://logsblox.com/">
+          <img src="logsblox-mark.svg" alt="Logsblox logo" />
+          Logsblox
         </a>
-        <nav class="nav" aria-label="Primary">
-          <a href="/">Home</a>
+        <nav class="nav-desktop" aria-label="Primary">
+          <a class="nav-link" href="./">Blog</a>
         </nav>
+        <div class="header-actions">
+          <div class="theme-toggle" role="radiogroup" aria-label="Theme">
+            <button type="button" role="radio" data-theme-option="light" aria-label="Theme: Light">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            </button>
+            <button type="button" role="radio" data-theme-option="dark" aria-label="Theme: Dark">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            </button>
+            <button type="button" role="radio" data-theme-option="system" aria-label="Theme: System">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+            </button>
+          </div>
+          <a class="btn btn-secondary" href="https://app.logsblox.com/auth?mode=signin">Sign in</a>
+          <a class="btn btn-primary" href="https://app.logsblox.com/auth?mode=signup">Get Started</a>
+        </div>
+        <div class="header-mobile">
+          <div class="theme-toggle" role="radiogroup" aria-label="Theme">
+            <button type="button" role="radio" data-theme-option="light" aria-label="Theme: Light">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            </button>
+            <button type="button" role="radio" data-theme-option="dark" aria-label="Theme: Dark">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            </button>
+            <button type="button" role="radio" data-theme-option="system" aria-label="Theme: System">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+            </button>
+          </div>
+        </div>
       </div>
     </header>
-    <main>
+    <main class="container">
       <p class="eyebrow">404</p>
       <h1>Page not found</h1>
       <p class="lede">That URL is not on the Logsblox blog.</p>
-      <p><a href="/">Back to the home page</a></p>
+      <p><a href="./">Back to the blog</a></p>
     </main>
-    <footer class="site-footer">
-      <div class="site-footer-inner">
-        <span>© 2026 Logsblox Inc.</span>
-        <a href="https://logsblox.com">logsblox.com</a>
-      </div>
-    </footer>
   </body>
 </html>
