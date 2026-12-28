@@ -52,7 +52,20 @@ Set `width` and `height` to the image's real pixel size so the list does not shi
 
 ## Publish
 
-GitHub Actions in this repository builds the site. `lbx-saas` copies that build into the marketing Pages output:
+A push to `main` builds the site. If that build passes, the same workflow starts **Deploy blog** in `logsblox/lbx-saas`. That deploy checks out `lbx-saas` `main`, copies the current `lbx-blog` `main`, and publishes the marketing Cloudflare Pages site. It does not deploy docs, database migrations, or Supabase functions.
+
+Pull requests do not publish. Forks cannot start the deploy.
+
+The publish job needs the repository secret `LBX_SAAS_DISPATCH_TOKEN` in `logsblox/lbx-blog`:
+
+1. Create a fine-grained personal access token.
+2. Limit repository access to `logsblox/lbx-saas` only.
+3. Grant repository permission **Actions: Read and write**. Leave other repository permissions at **No access**.
+4. Add the token as the Actions secret `LBX_SAAS_DISPATCH_TOKEN` on `logsblox/lbx-blog`.
+
+If the secret is missing, or GitHub rejects the token, the `main` run fails and says that the marketing deploy did not start.
+
+`lbx-saas` copies this repository during its own `main` deploy as well:
 
 ```sh
 # in lbx-saas, after the marketing Vite build
@@ -66,4 +79,6 @@ Canonical URLs:
 - Home: `https://logsblox.com/blog`
 - First post: `https://logsblox.com/blog/connect-openclaw`
 
-Do not put Cloudflare secret values in this repository. Marketing deploys use the existing `lbx-saas` Pages workflow.
+A new post is not added to `lbx-saas` `public/sitemap.xml` automatically. Update that file in `lbx-saas` when a post should appear in the sitemap.
+
+Do not put Cloudflare secret values in this repository. The marketing Pages deploy uses the Cloudflare secrets already stored in `lbx-saas`.

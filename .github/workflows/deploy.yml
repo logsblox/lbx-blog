@@ -53,3 +53,37 @@ jobs:
           path: dist
           include-hidden-files: true
           retention-days: 3
+
+  publish:
+    name: Publish marketing site
+    needs: build
+    # Pull requests and forks never reach this job, so they cannot read the dispatch token.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'logsblox/lbx-blog'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Start the marketing Pages deploy
+        env:
+          LBX_SAAS_DISPATCH_TOKEN: ${{ secrets.LBX_SAAS_DISPATCH_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "${LBX_SAAS_DISPATCH_TOKEN}" ]; then
+            echo "Publish cannot run. Add the repository secret LBX_SAAS_DISPATCH_TOKEN."
+            echo "Use a fine-grained token limited to logsblox/lbx-saas with Actions: Read and write."
+            exit 1
+          fi
+          response="$(mktemp)"
+          status="$(curl -sS -o "$response" -w '%{http_code}' \
+            -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${LBX_SAAS_DISPATCH_TOKEN}" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            https://api.github.com/repos/logsblox/lbx-saas/actions/workflows/deploy-blog.yml/dispatches \
+            -d '{"ref":"main"}')"
+          if [ "$status" != "204" ]; then
+            echo "Publish failed. GitHub returned HTTP ${status} when starting Deploy blog in logsblox/lbx-saas."
+            echo "Check that LBX_SAAS_DISPATCH_TOKEN is present, unexpired, and allowed to run Actions in logsblox/lbx-saas."
+            cat "$response"
+            echo
+            exit 1
+          fi
+          echo "Started Deploy blog in logsblox/lbx-saas for ref main."
