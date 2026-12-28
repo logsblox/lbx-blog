@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Connect OpenClaw to Logsblox · Logsblox</title>
+    <meta
+      name="description"
+      content="How to export OpenClaw agent logs to Logsblox with the Logsblox OpenClaw plugin."
+    />
+    <link rel="canonical" href="https://logsblox.com/blog/connect-openclaw" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="../styles.css" />
+    <script src="../theme.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="https://logsblox.com/">
+          <img src="../logsblox-mark.svg" alt="Logsblox logo" />
+          Logsblox
+        </a>
+        <nav class="nav-desktop" aria-label="Primary">
+          <a class="nav-link" href="https://logsblox.com/#features">Why Logsblox</a>
+          <a class="nav-link" href="https://logsblox.com/pricing">Pricing</a>
+          <a class="nav-link" href="https://logsblox.com/about">About</a>
+          <a class="nav-link" href="https://docs.logsblox.com">Docs</a>
+          <a class="nav-link" href="../" aria-current="page">Blog</a>
+        </nav>
+        <div class="header-actions">
+          <div class="theme-toggle" role="radiogroup" aria-label="Theme">
+            <button type="button" role="radio" data-theme-option="light" aria-label="Theme: Light">L</button>
+            <button type="button" role="radio" data-theme-option="dark" aria-label="Theme: Dark">D</button>
+            <button type="button" role="radio" data-theme-option="system" aria-label="Theme: System">S</button>
+          </div>
+          <a class="btn btn-secondary" href="https://app.logsblox.com/auth?mode=signin">Sign in</a>
+          <a class="btn btn-primary" href="https://app.logsblox.com/auth?mode=signup">Get Started</a>
+        </div>
+        <div class="header-mobile">
+          <div class="theme-toggle" role="radiogroup" aria-label="Theme">
+            <button type="button" role="radio" data-theme-option="light" aria-label="Theme: Light">L</button>
+            <button type="button" role="radio" data-theme-option="dark" aria-label="Theme: Dark">D</button>
+            <button type="button" role="radio" data-theme-option="system" aria-label="Theme: System">S</button>
+          </div>
+          <button class="icon-btn" type="button" data-menu-toggle aria-expanded="false" aria-label="Toggle menu">Menu</button>
+        </div>
+      </div>
+      <nav class="mobile-nav" aria-label="Mobile">
+        <a class="nav-link" href="https://logsblox.com/#features">Why Logsblox</a>
+        <a class="nav-link" href="https://logsblox.com/pricing">Pricing</a>
+        <a class="nav-link" href="https://logsblox.com/about">About</a>
+        <a class="nav-link" href="https://docs.logsblox.com">Docs</a>
+        <a class="nav-link" href="../" aria-current="page">Blog</a>
+        <a class="btn btn-secondary" href="https://app.logsblox.com/auth?mode=signin">Sign in</a>
+        <a class="btn btn-primary" href="https://app.logsblox.com/auth?mode=signup">Get Started</a>
+      </nav>
+    </header>
+    <main class="container">
+      <a class="back" href="../">← All posts</a>
+      <img
+        class="post-header"
+        src="../assets/openclaw-logsblox-header.jpg"
+        alt="OpenClaw and Logsblox"
+      />
+      <p class="eyebrow">Guide</p>
+      <h1>Connect OpenClaw to Logsblox</h1>
+      <p class="meta">28 Dec 2026</p>
+      <article>
+        <p>
+          OpenClaw can send its agent logs to Logsblox. After that, the logs stay
+          in your Logsblox project, and you can search them later from the app.
+        </p>
+        <p>
+          The supported path is the Logsblox OpenClaw plugin. It wraps OpenClaw’s
+          official OpenTelemetry exporter and sends logs to
+          <code>https://ingest.logsblox.com/</code>. You do not need to invent a
+          collector URL or paste a key into a chat.
+        </p>
+
+        <h2>1. Create a Logsblox project key</h2>
+        <p>
+          Sign in at
+          <a href="https://app.logsblox.com/auth?mode=signin">app.logsblox.com</a>,
+          or create an account if you need one. Create a project, then create an
+          API key on the project settings page. The full key is shown once. Keep
+          it in OpenClaw config, not in the repository and not in a prompt.
+        </p>
+
+        <h2>2. Install the plugins</h2>
+        <p>
+          Install OpenClaw’s official exporter, then the Logsblox plugin. On
+          OpenClaw <code>2026.11.5</code> and later:
+        </p>
+        <pre><code>openclaw plugins install @openclaw/diagnostics-otel
+openclaw plugins install @logsblox/logsblox
+openclaw plugins enable diagnostics-otel
+openclaw plugins enable logsblox</code></pre>
+        <p>
+          Older OpenClaw versions need the <code>clawhub:</code> prefix:
+        </p>
+        <pre><code>openclaw plugins install clawhub:@openclaw/diagnostics-otel
+openclaw plugins install clawhub:@logsblox/logsblox
+openclaw plugins enable diagnostics-otel
+openclaw plugins enable logsblox</code></pre>
+
+        <h2>3. Add the key and an environment name</h2>
+        <p>
+          Put the project API key in
+          <code>plugins.entries.logsblox.config.apiKey</code>. Set
+          <code>environment</code> to the name you want on the Logs tab, such as
+          <code>production</code>. Leave <code>captureContent</code> off unless
+          you want raw log message bodies exported.
+        </p>
+        <pre><code>{
+  plugins: {
+    entries: {
+      logsblox: {
+        enabled: true,
+        config: {
+          apiKey: "",
+          environment: "production",
+          captureContent: false,
+        },
+      },
+    },
+  },
+}</code></pre>
+        <p>
+          Paste your own key into <code>apiKey</code>. The empty string above is
+          only a placeholder.
+        </p>
+
+        <h2>4. Let the plugin write the exporter settings</h2>
+        <p>
+          When the plugin is enabled, it points OpenClaw log export at Logsblox.
+          It uses OTLP protobuf, turns log export on, and leaves traces and
+          metrics off. If you set an environment name, the plugin also adds the
+          Logsblox index attribute <code>environment.index</code>.
+        </p>
+        <p>
+          Do not set the shared <code>diagnostics.otel.endpoint</code> to the
+          Logsblox ingest URL. OpenClaw appends <code>/v1/logs</code> to that
+          shared endpoint. Logsblox ingest accepts
+          <code>POST https://ingest.logsblox.com/</code>.
+        </p>
+        <p>
+          The service name is stored as the log source. It is not the Logsblox
+          environment index.
+        </p>
+
+        <h2>5. Run OpenClaw and check the Logs tab</h2>
+        <p>
+          The Gateway exports the runs it executes, including
+          <code>openclaw agent</code> turns sent to it.
+          <code>openclaw agent --local</code> exports from the CLI process.
+          <code>openclaw agent exec</code> does not start this exporter, so those
+          runs do not send logs.
+        </p>
+        <p>
+          After a Gateway or local agent run, open the project Logs tab in
+          <a href="https://app.logsblox.com">app.logsblox.com</a> and look for
+          the environment name you set. A successful ingest returns
+          <code>202 Accepted</code>. A missing or invalid key returns
+          <code>401</code>.
+        </p>
+        <p>
+          More detail is in the
+          <a href="https://github.com/logsblox/lbx-plugins/blob/main/openclaw/README.md">OpenClaw plugin README</a>
+          and the
+          <a href="https://docs.logsblox.com/quickstart">Logsblox quickstart</a>.
+        </p>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <h3>Company</h3>
+          <a href="https://logsblox.com/about">About Us</a>
+          <a href="https://logsblox.com/terms">Terms</a>
+          <a href="https://logsblox.com/privacy">Privacy</a>
+        </div>
+        <div>
+          <h3>Compare</h3>
+          <a href="https://logsblox.com/vs/clickhouse">vs ClickHouse</a>
+          <a href="https://logsblox.com/vs/openobserve">vs OpenObserve</a>
+          <a href="https://logsblox.com/vs/datadog">vs Datadog</a>
+          <a href="https://logsblox.com/vs/grafana">vs Grafana</a>
+          <a href="https://logsblox.com/vs/elastic">vs Elastic</a>
+          <a href="https://logsblox.com/vs/better-stack">vs Better Stack</a>
+        </div>
+        <div>
+          <h3>Channels</h3>
+          <a href="https://www.linkedin.com/company/logsblox" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://x.com/logsblox" target="_blank" rel="noopener noreferrer">X</a>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <a href="mailto:contact@logsblox.com">Contact Us</a>
+          <a href="https://logsblox.com/">Support</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <img src="../logsblox-mark.svg" alt="" />
+        <p>© 2026 Logsblox Inc.<br />All rights reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>

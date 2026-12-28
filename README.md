@@ -12,7 +12,7 @@ Needs Node.js 22 or newer. There are no package dependencies.
 npm run dev
 ```
 
-Then open [http://127.0.0.1:4173/blog/](http://127.0.0.1:4173/blog/). The home page is `/blog/` and the placeholder post is `/blog/hello-logsblox/`.
+Then open [http://127.0.0.1:4173/blog/](http://127.0.0.1:4173/blog/). The home page is `/blog/` and the first post is `/blog/connect-openclaw/`.
 
 To preview the production build output:
 
@@ -37,6 +37,6 @@ npm run build
 Canonical URLs:
 
 - Home: `https://logsblox.com/blog`
-- Placeholder post: `https://logsblox.com/blog/hello-logsblox`
+- First post: `https://logsblox.com/blog/connect-openclaw`
 
 Do not put Cloudflare secret values in this repository. Marketing deploys use the existing `lbx-saas` Pages workflow.

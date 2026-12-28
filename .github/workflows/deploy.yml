@@ -28,12 +28,16 @@ jobs:
         run: |
           set -euo pipefail
           test -f dist/index.html
-          test -f dist/hello-logsblox/index.html
+          test -f dist/connect-openclaw/index.html
+          test -f dist/assets/openclaw-logsblox-header.jpg
           test -f dist/styles.css
           test -f dist/theme.js
           grep -q 'https://logsblox.com/blog' dist/index.html
+          grep -q '<h1>Blog</h1>' dist/index.html
+          grep -q 'href="connect-openclaw/"' dist/index.html
           grep -q 'href="styles.css"' dist/index.html
-          grep -q 'href="../styles.css"' dist/hello-logsblox/index.html
+          grep -q 'href="../styles.css"' dist/connect-openclaw/index.html
+          grep -q 'src="../assets/openclaw-logsblox-header.jpg"' dist/connect-openclaw/index.html
       - uses: actions/upload-artifact@v4
         with:
           name: dist
