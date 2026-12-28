@@ -52,18 +52,11 @@ Set `width` and `height` to the image's real pixel size so the list does not shi
 
 ## Publish
 
-A push to `main` builds the site. If that build passes, the same workflow starts **Deploy blog** in `logsblox/lbx-saas`. That deploy checks out `lbx-saas` `main`, copies the current `lbx-blog` `main`, and publishes the marketing Cloudflare Pages site. It does not deploy docs, database migrations, or Supabase functions.
+A push to `main` builds the site. After that build passes, **Deploy blog** in `logsblox/lbx-saas` notices the new `main` commit on its next check, about every 10 minutes. That deploy checks out `lbx-saas` `main`, copies the blog commit whose build passed, and publishes the marketing Cloudflare Pages site. It does not deploy docs, database migrations, or Supabase functions.
 
-Pull requests do not publish. Forks cannot start the deploy.
+Pull requests do not publish. Forks cannot start the deploy. This repository stores no token for `lbx-saas`.
 
-The publish job needs the repository secret `LBX_SAAS_DISPATCH_TOKEN` in `logsblox/lbx-blog`:
-
-1. Create a fine-grained personal access token.
-2. Limit repository access to `logsblox/lbx-saas` only.
-3. Grant repository permission **Actions: Read and write**. Leave other repository permissions at **No access**.
-4. Add the token as the Actions secret `LBX_SAAS_DISPATCH_TOKEN` on `logsblox/lbx-blog`.
-
-If the secret is missing, or GitHub rejects the token, the `main` run fails and says that the marketing deploy did not start.
+If the `main` build fails, **Deploy blog** does not publish that commit. The failed **Deploy blog** run in `lbx-saas` says that the marketing site was not deployed.
 
 `lbx-saas` copies this repository during its own `main` deploy as well:
 
