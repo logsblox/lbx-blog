@@ -52,7 +52,19 @@ Set `width` and `height` to the image's real pixel size so the list does not shi
 
 ## Publish
 
-GitHub Actions in this repository builds the site. `lbx-saas` copies that build into the marketing Pages output:
+A push to `main` builds the site. After merging a post, wait for that build to pass, then run the `lbx-saas` **Deploy blog** workflow. The post is not live until that run finishes.
+
+```sh
+gh workflow run deploy-blog.yml --repo logsblox/lbx-saas --ref main
+```
+
+That deploy checks out `lbx-saas` `main`, copies the blog commit whose build passed, and publishes the marketing Cloudflare Pages site. It does not deploy docs, database migrations, or Supabase functions.
+
+Pull requests do not publish. Forks cannot start the deploy. This repository stores no token for `lbx-saas`.
+
+If the `main` build is missing, still running, or did not pass, **Deploy blog** fails and does not publish that commit.
+
+`lbx-saas` copies this repository during its own `main` deploy as well:
 
 ```sh
 # in lbx-saas, after the marketing Vite build
@@ -66,4 +78,6 @@ Canonical URLs:
 - Home: `https://logsblox.com/blog`
 - First post: `https://logsblox.com/blog/connect-openclaw`
 
-Do not put Cloudflare secret values in this repository. Marketing deploys use the existing `lbx-saas` Pages workflow.
+The marketing build adds the new post to the published sitemap and drops posts that are no longer in this repository.
+
+Do not put Cloudflare secret values in this repository. The marketing Pages deploy uses the Cloudflare secrets already stored in `lbx-saas`.
