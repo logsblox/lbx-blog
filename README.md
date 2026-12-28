@@ -52,11 +52,11 @@ Set `width` and `height` to the image's real pixel size so the list does not shi
 
 ## Publish
 
-A push to `main` builds the site. After that build passes, **Deploy blog** in `logsblox/lbx-saas` notices the new `main` commit on its next check, about every 10 minutes. That deploy checks out `lbx-saas` `main`, copies the blog commit whose build passed, and publishes the marketing Cloudflare Pages site. It does not deploy docs, database migrations, or Supabase functions.
+A push to `main` builds the site. After that build passes, the post goes live within about an hour, when **Deploy blog** in `logsblox/lbx-saas` next checks `lbx-blog` `main`. A manual run of **Deploy blog** on `lbx-saas` `main` publishes at once. That deploy checks out `lbx-saas` `main`, copies the blog commit whose build passed, and publishes the marketing Cloudflare Pages site. It does not deploy docs, database migrations, or Supabase functions.
 
 Pull requests do not publish. Forks cannot start the deploy. This repository stores no token for `lbx-saas`.
 
-If the `main` build fails, **Deploy blog** does not publish that commit. The failed **Deploy blog** run in `lbx-saas` says that the marketing site was not deployed.
+If the `main` build fails, **Deploy blog** does not publish that commit. A scheduled check warns and skips. A manual run fails and says that the marketing site was not deployed.
 
 `lbx-saas` copies this repository during its own `main` deploy as well:
 
@@ -72,6 +72,6 @@ Canonical URLs:
 - Home: `https://logsblox.com/blog`
 - First post: `https://logsblox.com/blog/connect-openclaw`
 
-A new post is not added to `lbx-saas` `public/sitemap.xml` automatically. Update that file in `lbx-saas` when a post should appear in the sitemap.
+The marketing build adds the new post to the published sitemap and drops posts that are no longer in this repository.
 
 Do not put Cloudflare secret values in this repository. The marketing Pages deploy uses the Cloudflare secrets already stored in `lbx-saas`.
