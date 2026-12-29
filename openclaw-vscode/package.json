@@ -1,0 +1,122 @@
+{
+  "name": "openclaw-gateway-chat",
+  "displayName": "OpenClaw Gateway Chat",
+  "description": "Chat with your OpenClaw Gateway from the VS Code sidebar.",
+  "version": "0.1.0",
+  "private": true,
+  "publisher": "logsblox",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/logsblox/lbx-blog.git",
+    "directory": "openclaw-vscode"
+  },
+  "type": "module",
+  "main": "./dist/src/extension.js",
+  "engines": {
+    "vscode": "^1.105.0"
+  },
+  "categories": [
+    "Chat"
+  ],
+  "extensionKind": [
+    "ui"
+  ],
+  "activationEvents": [],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "configuration": {
+      "title": "OpenClaw",
+      "properties": {
+        "openclaw.gatewayUrl": {
+          "type": "string",
+          "default": "ws://127.0.0.1:18789",
+          "scope": "application",
+          "markdownDescription": "Gateway WebSocket URL. Use `ws://` only for this computer or an SSH tunnel, and `wss://` for everything else. Never put a token or password in the URL."
+        },
+        "openclaw.tlsFingerprint": {
+          "type": "string",
+          "default": "",
+          "scope": "application",
+          "markdownDescription": "Optional SHA-256 certificate fingerprint to pin for a `wss://` Gateway with a self-signed or private certificate."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "openclaw.connect",
+        "title": "Connect to Gateway",
+        "category": "OpenClaw"
+      },
+      {
+        "command": "openclaw.disconnect",
+        "title": "Disconnect from Gateway",
+        "category": "OpenClaw"
+      },
+      {
+        "command": "openclaw.attachSelection",
+        "title": "Attach Selection to Chat",
+        "category": "OpenClaw"
+      },
+      {
+        "command": "openclaw.attachFile",
+        "title": "Attach Active Editor to Chat",
+        "category": "OpenClaw"
+      },
+      {
+        "command": "openclaw.forgetDevice",
+        "title": "Forget Device Credentials",
+        "category": "OpenClaw"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "openclaw.attachSelection",
+          "when": "editorHasSelection",
+          "group": "z_openclaw"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "openclaw",
+          "title": "OpenClaw",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "openclaw": [
+        {
+          "type": "webview",
+          "id": "openclaw.chat",
+          "name": "Chat",
+          "icon": "media/icon.svg"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\" && tsc -p . && tsc -p tsconfig.webview.json",
+    "test": "npm run build && node --test \"dist/test/*.test.js\"",
+    "package": "npx --yes @vscode/vsce@4.1.1 package"
+  },
+  "dependencies": {
+    "@openclaw/gateway-client": "2026.8.1",
+    "@openclaw/gateway-protocol": "2026.8.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "@types/vscode": "1.105.0",
+    "@types/ws": "8.18.2",
+    "typescript": "7.1.2",
+    "ws": "8.21.3"
+  }
+}

@@ -1,0 +1,11 @@
+**
+!package.json
+!README.md
+!media/**
+!dist/src/**
+!dist/webview/**
+!node_modules/**
+node_modules/**/*.map
+node_modules/**/*.d.mts
+node_modules/**/*.d.ts
+node_modules/@openclaw/gateway-protocol/protocol.schema.json

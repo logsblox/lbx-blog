@@ -1,0 +1,32 @@
+name: OpenClaw VS Code extension
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "openclaw-vscode/**"
+      - ".github/workflows/openclaw-vscode.yml"
+  pull_request:
+    paths:
+      - "openclaw-vscode/**"
+      - ".github/workflows/openclaw-vscode.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: openclaw-vscode
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci
+      - run: npm test
